@@ -1,0 +1,38 @@
+public class Problem1 {
+    double a;
+    double b;
+    String operation;
+
+    public Problem1(double a, double b, String operation) {
+        this.a = a;
+        this.b = b;
+        this.operation = operation;
+    }
+
+    public double calculate() {
+        switch (operation.toLowerCase()) {
+            case "add":
+                return a + b;
+            case "subtract":
+                return a - b;
+            case "multiply":
+                return a * b;
+            case "divide":
+                if (b != 0) {
+                    return a / b;
+                } else {
+                    throw new ArithmeticException("Division by zero is not allowed");
+                }
+            default:
+                throw new IllegalArgumentException("Invalid operation: " + operation);
+        }
+    }
+
+    public static void main(String[] args) {
+        Problem1 calc1 = new Problem1(10, 5, "add");
+        System.out.println("Result: " + calc1.calculate());
+
+        Problem1 calc2 = new Problem1(10, 5, "divide");
+        System.out.println("Result: " + calc2.calculate());
+    }
+}
